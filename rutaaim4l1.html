@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El pipeline de RAG, de la fuente al chunk · Ruta AI Engineer</title>
+<meta name="description" content="RAG no es «pegar documentos en un prompt». Es un pipeline con etapas que pueden fallar por separado: extracción, limpieza, chunking, embeddings, indexación…">
+<meta name="theme-color" content="#F1F4F0">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/curso.css">
+<script>(function(){try{var t=localStorage.getItem('ruta_theme');if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<aside class="sidebar" id="sidebar" aria-label="Temario del curso">
+<a class="brand" href="index.html">
+  <span class="brand-mark">RUTA</span>
+  <span class="brand-text"><strong>Ruta AI Engineer</strong><span>De tus libros y cursos a un empleo · Edición esencial</span></span>
+</a>
+<div class="side-progress"><div class="side-progress-top"><svg class="ring" viewBox="0 0 46 46" aria-hidden="true"><circle class="ring-bg" cx="23" cy="23" r="18"></circle><circle class="ring-fg" data-ring cx="23" cy="23" r="18"></circle></svg><div class="side-progress-text"><strong><span data-done-count>0</span> de 28 pasos</strong><span>Tu avance</span></div></div></div>
+<nav class="side-nav"><div class="nav-label">Temario · 7 módulos</div>
+<details class="mod" data-module="01">
+<summary>
+  <span class="mod-num">01</span>
+  <span class="mod-name">Punto de partida</span>
+  <span class="mod-count" data-modcount="01">0/4</span>
+  <span class="mod-bar" aria-hidden="true"><i data-modbar="01"></i></span>
+</summary>
+<ol class="lessons">
+<li><a class="lesson-link" data-lesson="rutaaim1l1" href="rutaaim1l1.html"><span class="ln">01.1</span><span class="lt">Tu biblioteca ya es el temario</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a class="lesson-link" data-lesson="rutaaim1l2" href="rutaaim1l2.html"><span class="ln">01.2</span><span class="lt">Dos itinerarios, un mismo destino</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a class="lesson-link" data-lesson="rutaaim1l3" href="rutaaim1l3.html"><span class="ln">01.3</span><span class="lt">El contrato: leer, construir, medir, contar</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a class="lesson-link quiz" data-lesson="rutaaim1q" href="rutaaim1q.html"><span class="ln">01.4</span><span class="lt">Cierre del módulo 01</span><span class="dot" aria-hidden="true"></span></a></li>
+</ol></details>
+<details class="mod" data-module="02">
+<summary>
+  <span class="mod-num">02</span>
+  <span class="mod-name">Base de ingeniería</span>
+  <span class="mod-count" data-modcount="02">0/4</span>
+  <span class="mod-bar" aria-hidden="true"><i data-modbar="02"></i></span>
+</summary>
+<ol class="lessons">
+<li><a class="lesson-link" data-lesson="rutaaim2l1" href="rutaaim2l1.html"><span class="ln">02.1</span><span class="lt">Python y APIs que aguantan</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a class="lesson-link" data-lesson="rutaaim2l2" href="rutaaim2l2.html"><span class="ln">02.2</span><span class="lt">SQL y datos sin miedo</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a class="lesson-link" data-lesson="rutaaim2l3" href="rutaaim2l3.html"><span class="ln">02.3</span><span class="lt">Git, Docker y CI: reproducible o no existe</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a class="lesson-link quiz" data-lesson="rutaaim2q" href="rutaaim2q.html"><span class="ln">02.4</span><span class="lt">Cierre del módulo 02</span><span class="dot" aria-hidden="true"></span></a></li>
+</ol></details>
+<details class="mod" data-module="03">
+<summary>
+  <span class="mod-num">03</span>
+  <span class="mod-name">Núcleo LLM</span>
+  <span class="mod-count" data-modcount="03">0/4</span>
+  <span class="mod-bar" aria-hidden="true"><i data-modbar="03"></i></span>
+</summary>
+<ol class="lessons">
+<li><a class="lesson-link" data-lesson="rutaaim3l1" href="rutaaim3l1.html"><span class="ln">03.1</span><span class="lt">Qué ocurre dentro del transformer</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a class="lesson-link" data-lesson="rutaaim3l2" href="rutaaim3l2.html"><span class="ln">03.2</span><span class="lt">Prompting como contrato de interfaz</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a class="lesson-link" data-lesson="rutaaim3l3" href="rutaaim3l3.html"><span class="ln">03.3</span><span class="lt">Prompt, RAG o fine-tuning: elegir intervención</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a class="lesson-link quiz" data-lesson="rutaaim3q" href="rutaaim3q.html"><span class="ln">03.4</span><span class="lt">Cierre del módulo 03</span><span class="dot" aria-hidden="true"></span></a></li>
+</ol></details>
+<details class="mod" data-module="04" open data-current="true">
+<summary>
+  <span class="mod-num">04</span>
+  <span class="mod-name">RAG y contexto</span>
+  <span class="mod-count" data-modcount="04">0/4</span>
+  <span class="mod-bar" aria-hidden="true"><i data-modbar="04"></i></span>
+</summary>
+<ol class="lessons">
+<li><a class="lesson-link is-current" data-lesson="rutaaim4l1" href="rutaaim4l1.html" aria-current="page"><span class="ln">04.1</span><span class="lt">El pipeline de RAG, de la fuente al chunk</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a class="lesson-link" data-lesson="rutaaim4l2" href="rutaaim4l2.html"><span class="ln">04.2</span><span class="lt">Retrieval híbrido, filtros y reranking</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a class="lesson-link" data-lesson="rutaaim4l3" href="rutaaim4l3.html"><span class="ln">04.3</span><span class="lt">Context engineering y evaluación de RAG</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a class="lesson-link quiz" data-lesson="rutaaim4q" href="rutaaim4q.html"><span class="ln">04.4</span><span class="lt">Cierre del módulo 04</span><span class="dot" aria-hidden="true"></span></a></li>
+</ol></details>
+<details class="mod" data-module="05">
+<summary>
+  <span class="mod-num">05</span>
+  <span class="mod-name">Agentes y herramientas</span>
+  <span class="mod-count" data-modcount="05">0/4</span>
+  <span class="mod-bar" aria-hidden="true"><i data-modbar="05"></i></span>
+</summary>
+<ol class="lessons">
+<li><a class="lesson-link" data-lesson="rutaaim5l1" href="rutaaim5l1.html"><span class="ln">05.1</span><span class="lt">Tool calling y MCP</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a class="lesson-link" data-lesson="rutaaim5l2" href="rutaaim5l2.html"><span class="ln">05.2</span><span class="lt">Workflow, agente y multiagente</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a class="lesson-link" data-lesson="rutaaim5l3" href="rutaaim5l3.html"><span class="ln">05.3</span><span class="lt">Guardrails, permisos y human-in-the-loop</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a class="lesson-link quiz" data-lesson="rutaaim5q" href="rutaaim5q.html"><span class="ln">05.4</span><span class="lt">Cierre del módulo 05</span><span class="dot" aria-hidden="true"></span></a></li>
+</ol></details>
+<details class="mod" data-module="06">
+<summary>
+  <span class="mod-num">06</span>
+  <span class="mod-name">Evaluación, observabilidad y seguridad</span>
+  <span class="mod-count" data-modcount="06">0/4</span>
+  <span class="mod-bar" aria-hidden="true"><i data-modbar="06"></i></span>
+</summary>
+<ol class="lessons">
+<li><a class="lesson-link" data-lesson="rutaaim6l1" href="rutaaim6l1.html"><span class="ln">06.1</span><span class="lt">Evals: convertir calidad en pruebas</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a class="lesson-link" data-lesson="rutaaim6l2" href="rutaaim6l2.html"><span class="ln">06.2</span><span class="lt">Observabilidad, trazas y SLO</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a class="lesson-link" data-lesson="rutaaim6l3" href="rutaaim6l3.html"><span class="ln">06.3</span><span class="lt">Seguridad, riesgos y gobernanza</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a class="lesson-link quiz" data-lesson="rutaaim6q" href="rutaaim6q.html"><span class="ln">06.4</span><span class="lt">Cierre del módulo 06</span><span class="dot" aria-hidden="true"></span></a></li>
+</ol></details>
+<details class="mod" data-module="07">
+<summary>
+  <span class="mod-num">07</span>
+  <span class="mod-name">Producción, portfolio y empleo</span>
+  <span class="mod-count" data-modcount="07">0/4</span>
+  <span class="mod-bar" aria-hidden="true"><i data-modbar="07"></i></span>
+</summary>
+<ol class="lessons">
+<li><a class="lesson-link" data-lesson="rutaaim7l1" href="rutaaim7l1.html"><span class="ln">07.1</span><span class="lt">Serving, latencia y coste</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a class="lesson-link" data-lesson="rutaaim7l2" href="rutaaim7l2.html"><span class="ln">07.2</span><span class="lt">El portfolio de tres proyectos</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a class="lesson-link" data-lesson="rutaaim7l3" href="rutaaim7l3.html"><span class="ln">07.3</span><span class="lt">Entrevistas, system design y negociación</span><span class="dot" aria-hidden="true"></span></a></li>
+<li><a class="lesson-link quiz" data-lesson="rutaaim7q" href="rutaaim7q.html"><span class="ln">07.4</span><span class="lt">Cierre del módulo 07</span><span class="dot" aria-hidden="true"></span></a></li>
+</ol></details>
+</nav>
+<div class="side-foot"><a href="glosario.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5Z"></path><path d="M4 5.5v16"></path></svg> Glosario</a><a href="progreso.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"></path></svg> Mi progreso</a><a href="Ruta-AI-Engineer-Esencial.pdf"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"></path></svg> Manual en PDF</a><div class="edition">RUTA · 2026</div></div>
+</aside>
+<div class="overlay" data-overlay></div><main class="main" id="contenido">
+<header class="topbar">
+  <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-label="Abrir el temario" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+  <nav class="crumbs" aria-label="Migas de pan"><a href="index.html">Curso</a><span class="sep">/</span><span>Módulo 04</span><span class="sep">/</span><strong>El pipeline de RAG, de la fuente al chunk</strong></nav>
+  <div class="top-actions">
+    <button class="search-btn" type="button" data-search-open aria-label="Buscar en el curso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4 4"></path></svg><span>Buscar</span><kbd>⌘K</kbd></button>
+    <button class="icon-btn" type="button" data-theme-toggle aria-label="Cambiar tema"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"></path></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></button>
+  </div>
+  <div class="readbar" data-readbar></div>
+</header>
+<div class="lesson-wrap">
+  <article class="lesson">
+    <header>
+  <div class="kicker">Módulo 04 · Lección 1 de 3</div>
+  <h1>El pipeline de RAG, de la fuente al chunk</h1>
+  <div class="lesson-meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 1.8"></path></svg> 13 min de lectura</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5Z"></path><path d="M4 5.5v16M8 7h8M8 11h6"></path></svg> 766 palabras</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="4" width="6" height="6" rx="1"></rect><rect x="14" y="4" width="6" height="6" rx="1"></rect><rect x="4" y="14" width="6" height="6" rx="1"></rect><rect x="14" y="14" width="6" height="6" rx="1"></rect></svg> 3 apartados</span></div>
+</header>
+    <div class="brief">
+  <div class="brief-k">En esta lección</div>
+  <div><ul><li>Extraer, limpiar y enriquecer con metadatos antes de pensar en embeddings</li><li>El chunking es un compromiso entre precisión, contexto y coste; desígnalo con preguntas reales</li><li>El embedding mide similitud semántica, no relevancia garantizada para tu tarea</li><li>El índice necesita reindexación, versiones y una prueba de frescura</li></ul><p>Lee de principio a fin; al terminar, el botón inferior te lleva directo a la siguiente lección.</p></div>
+</div>
+<div class="prose">
+<p class="lead">RAG no es «pegar documentos en un prompt». Es un pipeline con etapas que pueden fallar por separado: extracción, limpieza, chunking, embeddings, indexación y recuperación. La mayoría de los sistemas RAG que responden mal no tienen un problema de modelo, sino de datos y de recuperación. Esta lección construye el pipeline desde la fuente hasta el índice.</p>
+<figure class="diagram"><svg viewBox="0 0 840 170" role="img" aria-label="Diagrama de capas: Fuentes → Chunking → Embeddings → Índice → Respuesta"><rect x="220" y="6.5" width="400" height="25" rx="7" fill="#FDFDFB" stroke="#BFC5CF" stroke-width="1.2"/><rect x="220" y="6.5" width="4" height="25" rx="2" fill="#BFC5CF"/><text x="420" y="23.5" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#14171C" text-anchor="middle">Fuentes</text><rect x="220" y="39.5" width="400" height="25" rx="7" fill="#FDFDFB" stroke="#BFC5CF" stroke-width="1.2"/><rect x="220" y="39.5" width="4" height="25" rx="2" fill="#BFC5CF"/><text x="420" y="56.5" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#14171C" text-anchor="middle">Chunking</text><rect x="220" y="72.5" width="400" height="25" rx="7" fill="#FDFDFB" stroke="#BFC5CF" stroke-width="1.2"/><rect x="220" y="72.5" width="4" height="25" rx="2" fill="#BFC5CF"/><text x="420" y="89.5" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#14171C" text-anchor="middle">Embeddings</text><rect x="220" y="105.5" width="400" height="25" rx="7" fill="#FDFDFB" stroke="#BFC5CF" stroke-width="1.2"/><rect x="220" y="105.5" width="4" height="25" rx="2" fill="#BFC5CF"/><text x="420" y="122.5" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#14171C" text-anchor="middle">Índice</text><rect x="220" y="138.5" width="400" height="25" rx="7" fill="#FDFDFB" stroke="#1F5D4A" stroke-width="1.8"/><rect x="220" y="138.5" width="4" height="25" rx="2" fill="#1F5D4A"/><text x="420" y="155.5" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#14171C" text-anchor="middle">Respuesta</text></svg><figcaption>Cada capa transforma el dato y añade una oportunidad de pérdida. Si el chunk no contiene la respuesta, el modelo no puede citarla.</figcaption></figure>
+<h2 id="extraccion-y-limpieza">Extracción y limpieza</h2>
+<p>El primer paso es convertir tus fuentes en texto utilizable. Un PDF puede ser texto seleccionable, una imagen escaneada o una mezcla. Un HTML puede tener navegación, anuncios y contenido duplicado. Una base de datos puede tener campos vacíos y versiones contradictorias. Si no inspeccionas la extracción, indexarás basura con buenos embeddings: el modelo recuperará basura con mucha seguridad.</p>
+<p>Documenta el origen de cada fragmento: ruta, título, sección, fecha, versión, idioma y permisos. Esos metadatos permiten filtrar por vigencia, respetar el acceso y citar la fuente. Sin ellos, un RAG corporativo no puede distinguir una política derogada de la vigente ni impedir que un usuario vea un documento de otro departamento. La trazabilidad empieza antes del embedding.</p>
+<p>La limpieza no es cosmética. Elimina encabezados repetidos, pies de página, marcas de agua y texto de navegación; conserva títulos, listas y tablas relevantes. Normaliza fechas y unidades cuando puedas. Si el documento tiene estructura, aprovecha los encabezados para crear chunks coherentes en lugar de cortar por número de caracteres. Un chunk que empieza a mitad de una frase pierde el sujeto y el sentido.</p>
+<h2 id="chunking-con-intencion">Chunking con intención</h2>
+<p>Un chunk es la unidad que recuperas y envías al modelo. Su tamaño es un compromiso: trozos pequeños mejoran la precisión de la búsqueda pero pierden contexto; trozos grandes conservan contexto pero diluyen la señal y gastan tokens. No hay un tamaño universal. Empieza por unidades semánticas (párrafo, sección, fila de tabla) y añade solapamiento solo si las ideas cruzan fronteras.</p>
+<p>El solapamiento ayuda a no cortar una idea, pero duplica contenido y puede hacer que el retrieval devuelva tres versiones del mismo pasaje. Si usas solapamiento, mide el efecto en recall y en coste. Para documentos con estructura, prueba chunking por encabezados y guarda el título de la sección como metadato; a menudo mejora más que ajustar el tamaño en caracteres.</p>
+<p>El chunking ideal depende de las preguntas. Si el usuario pregunta por una cifra concreta, necesitas chunks pequeños y precisos. Si pregunta por el procedimiento completo, necesitas secciones más grandes o la capacidad de recuperar varios chunks y ordenarlos. Diseña el chunking a partir de un conjunto de preguntas reales, no de una intuición sobre lo que «debería» funcionar.</p>
+<h2 id="embeddings-indice-y-actualizacion">Embeddings, índice y actualización</h2>
+<p>Un embedding convierte texto en un vector que representa su significado de forma aproximada. Dos textos con ideas parecidas quedan cerca en ese espacio, aunque no compartan palabras. Esa es su fuerza y su límite: la similitud semántica no equivale a relevancia para la tarea. «Cancelar suscripción» y «dar de baja el plan» pueden ser vecinos, pero también puede serlo una frase que habla de cancelar un vuelo.</p>
+<p>El índice almacena esos vectores y permite buscar los más cercanos. pgvector añade búsqueda vectorial a PostgreSQL y te deja combinar filtros relacionales con similitud; una base vectorial especializada ofrece escala y funciones adicionales. Para un portfolio, pgvector suele ser suficiente y demuestra que sabes usar la base de datos que ya tienes. Elige por patrón de acceso y operación, no por marketing.</p>
+<p>El índice envejece. Los documentos cambian, se borran y se añaden. Necesitas un proceso de reindexación, una forma de marcar versiones obsoletas y una prueba que detecte documentos sin indexar. Si un usuario pregunta por la política de 2026 y tu índice solo llega a 2024, el fallo es de actualización. Diseña la frescura como un requisito, no como una tarea pendiente.</p>
+<aside class="lesson-extra keypoints"><h2 id="ideas-clave">Ideas clave</h2><ul><li>Si el texto extraído es basura, el RAG recuperará basura con seguridad.</li><li>Guarda fuente, sección, fecha, versión y permisos en cada chunk.</li><li>Prefiere unidades semánticas antes que cortes ciegos por caracteres.</li><li>Mide el chunking contra preguntas reales, no contra intuiciones.</li><li>Un índice sin proceso de actualización es una fotografía caducada.</li></ul></aside>
+<aside class="lesson-extra example"><h2 id="caso">Caso concreto</h2><p>Una consultora indexa 2 000 páginas de normativa. Las respuestas citan artículos derogados. Al revisar, descubre que el pipeline extrae el PDF completo y corta cada 500 caracteres, sin guardar la fecha ni el título. Rehacen la ingesta por secciones, añaden vigencia y filtran por fecha. El recall no cambia mucho, pero la tasa de respuestas correctas se dispara porque ahora recuperan el artículo vigente.</p></aside>
+<aside class="lesson-extra caution"><h2 id="cuidado">Cuidado</h2><p>No midas el éxito de RAG por la fluidez de la respuesta. Una respuesta bien escrita sobre el documento equivocado es peor que un «no encuentro esa información», porque genera confianza falsa. Mide retrieval y fidelidad por separado.</p></aside>
+<aside class="lesson-extra route"><h2 id="ruta">Tu ruta en esta lección</h2>
+<div class="route-grid">
+<div class="route-col"><h3>Solo libros</h3><ul><li>AI Engineering: capítulo 6, RAG y recuperación.</li><li>Hands-On Large Language Models: capítulo de búsqueda semántica.</li><li>LLM Engineer&#x27;s Handbook: capítulos de ingesta y pipeline.</li></ul></div>
+<div class="route-col"><h3>Todo en uno</h3><ul><li>Curso AI Engineering, módulo de RAG.</li><li>Curso LLM en la práctica, módulo de recuperación.</li><li>Curso LLM Engineer, módulo de datos.</li></ul></div>
+</div>
+<div class="route-build">
+<p><b>Construye.</b> Un pipeline que ingiera diez documentos, cree chunks con metadatos y los indexe en pgvector.</p>
+<p><b>Terminado cuando.</b> Puedes mostrar un chunk con su fuente, fecha y sección, y explicar por qué elegiste ese tamaño.</p>
+</div></aside>
+<aside class="lesson-extra sources"><h2 id="fuentes">Fuentes y lecturas</h2><ul><li>Libros: AI Engineering (Chip Huyen), Hands-On Large Language Models, LLM Engineer&#x27;s Handbook.</li><li>Oficial: <a href="https://github.com/pgvector/pgvector" target="_blank" rel="noopener">https://github.com/pgvector/pgvector</a> · <a href="https://www.postgresql.org/docs/" target="_blank" rel="noopener">https://www.postgresql.org/docs/</a></li><li>Embeddings: <a href="https://platform.openai.com/docs/guides/embeddings" target="_blank" rel="noopener">https://platform.openai.com/docs/guides/embeddings</a> · <a href="https://huggingface.co/docs/transformers/" target="_blank" rel="noopener">https://huggingface.co/docs/transformers/</a></li><li>Cursos: AI Engineering, LLM en la práctica y LLM Engineer.</li></ul></aside>
+</div>
+    <section class="finish">
+  <div class="eyebrow">Siguiente lección</div>
+  <h2>Retrieval híbrido, filtros y reranking</h2>
+  <p>Continúa la lectura sin volver al índice. También puedes usar la flecha → del teclado.</p>
+  <div class="finish-actions">
+    <a class="btn btn-cream" href="rutaaim4l2.html" data-complete-link="rutaaim4l1">Completar y seguir <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+    <a class="quiet" href="rutaaim4l2.html">Saltar sin completar</a>
+  </div>
+  <div class="finish-prev"><a href="rutaaim3q.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"></path></svg> Anterior: Cierre del módulo 03</a></div>
+</section>
+  </article>
+<aside class="toc" aria-label="En esta página"><div class="toc-label">En esta página</div><a href="#extraccion-y-limpieza">Extracción y limpieza</a><a href="#chunking-con-intencion">Chunking con intención</a><a href="#embeddings-indice-y-actualizacion">Embeddings, índice y actualización</a><a href="#ideas-clave">Ideas clave</a><a href="#caso">Caso concreto</a><a href="#cuidado">Cuidado</a><a href="#ruta">Tu ruta</a><a href="#fuentes">Fuentes</a></aside>
+</div>
+</main>
+<nav class="dock" aria-label="Navegación entre lecciones">
+  <a class="dock-btn" href="rutaaim3q.html" aria-label="Lección anterior: Cierre del módulo 03" title="Anterior (←)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"></path></svg></a>
+  <div class="dock-mid"><span>Paso 13 / 28</span><i><b data-dockbar></b></i></div>
+  <a class="dock-next" href="rutaaim4l2.html" title="Siguiente (→)">Siguiente <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</nav>
+<div class="searchbox" data-search role="dialog" aria-modal="true" aria-label="Buscar en el curso">
+  <div class="search-panel">
+    <div class="search-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4 4"></path></svg><input class="search-input" type="search" placeholder="Busca una lección o un tema…" aria-label="Buscar una lección o un tema" autocomplete="off"><button class="search-close" type="button" data-search-close>ESC</button></div>
+    <div class="search-results"></div>
+    <div class="sr-hint"><span>↑ ↓ para navegar · Enter para abrir</span><span>Esc para cerrar</span></div>
+  </div>
+</div>
+<div class="toast" data-toast role="status" aria-live="polite"></div>
+<script>window.RUTA={"total":28,"current":"rutaaim4l1","next":{"title":"Retrieval híbrido, filtros y reranking","href":"rutaaim4l2.html"},"prev":{"title":"Cierre del módulo 03","href":"rutaaim3q.html"},"modules":[{"num":"01","title":"Punto de partida","lessons":[{"id":"rutaaim1l1","num":1,"lnum":1,"title":"Tu biblioteca ya es el temario","href":"rutaaim1l1.html","kind":"lesson","search":"diagnóstico biblioteca inventario AI engineer mercado rol habilidades huecos evidencia"},{"id":"rutaaim1l2","num":2,"lnum":2,"title":"Dos itinerarios, un mismo destino","href":"rutaaim1l2.html","kind":"lesson","search":"itinerario solo libros todo en uno calendario 90 días trabajar estudio semanas"},{"id":"rutaaim1l3","num":3,"lnum":3,"title":"El contrato: leer, construir, medir, contar","href":"rutaaim1l3.html","kind":"lesson","search":"leer construir medir contar bitácora evidencia portfolio aprendizaje contraejemplo"},{"id":"rutaaim1q","num":4,"lnum":4,"title":"Cierre del módulo 01","href":"rutaaim1q.html","kind":"quiz","search":"diagnóstico itinerario evidencia portfolio bitácora mercado AI engineer"}]},{"num":"02","title":"Base de ingeniería","lessons":[{"id":"rutaaim2l1","num":1,"lnum":1,"title":"Python y APIs que aguantan","href":"rutaaim2l1.html","kind":"lesson","search":"python fastapi api pydantic tests pytest async timeout streaming validación"},{"id":"rutaaim2l2","num":2,"lnum":2,"title":"SQL y datos sin miedo","href":"rutaaim2l2.html","kind":"lesson","search":"sql datos postgresql duckdb dbt pgvector esquema joins calidad metadatos privacidad"},{"id":"rutaaim2l3","num":3,"lnum":3,"title":"Git, Docker y CI: reproducible o no existe","href":"rutaaim2l3.html","kind":"lesson","search":"git docker ci github actions despliegue reproducible contenedor rollback secretos"},{"id":"rutaaim2q","num":4,"lnum":4,"title":"Cierre del módulo 02","href":"rutaaim2q.html","kind":"quiz","search":"api python sql docker git ci reproducibilidad despliegue tests"}]},{"num":"03","title":"Núcleo LLM","lessons":[{"id":"rutaaim3l1","num":1,"lnum":1,"title":"Qué ocurre dentro del transformer","href":"rutaaim3l1.html","kind":"lesson","search":"transformer tokens atención embeddings ventana contexto kv cache alucinación sampling"},{"id":"rutaaim3l2","num":2,"lnum":2,"title":"Prompting como contrato de interfaz","href":"rutaaim3l2.html","kind":"lesson","search":"prompt ingeniería contrato few-shot salida estructurada json pydantic versionado validación"},{"id":"rutaaim3l3","num":3,"lnum":3,"title":"Prompt, RAG o fine-tuning: elegir intervención","href":"rutaaim3l3.html","kind":"lesson","search":"prompt rag fine-tuning decisión coste latencia lora peft destilación experimento"},{"id":"rutaaim3q","num":4,"lnum":4,"title":"Cierre del módulo 03","href":"rutaaim3q.html","kind":"quiz","search":"transformer contexto prompt rag fine-tuning contrato validación experimento"}]},{"num":"04","title":"RAG y contexto","lessons":[{"id":"rutaaim4l1","num":1,"lnum":1,"title":"El pipeline de RAG, de la fuente al chunk","href":"rutaaim4l1.html","kind":"lesson","search":"rag pipeline ingesta chunking embeddings pgvector índice metadatos reindexación"},{"id":"rutaaim4l2","num":2,"lnum":2,"title":"Retrieval híbrido, filtros y reranking","href":"rutaaim4l2.html","kind":"lesson","search":"retrieval híbrido bm25 vectorial reranking recall filtros metadatos rrf"},{"id":"rutaaim4l3","num":3,"lnum":3,"title":"Context engineering y evaluación de RAG","href":"rutaaim4l3.html","kind":"lesson","search":"context engineering presupuesto contexto fidelidad relevancia recall citas ablación jueces"},{"id":"rutaaim4q","num":4,"lnum":4,"title":"Cierre del módulo 04","href":"rutaaim4q.html","kind":"quiz","search":"rag chunking retrieval híbrido recall contexto fidelidad citas evaluación"}]},{"num":"05","title":"Agentes y herramientas","lessons":[{"id":"rutaaim5l1","num":1,"lnum":1,"title":"Tool calling y MCP","href":"rutaaim5l1.html","kind":"lesson","search":"tool calling function calling mcp agente herramientas esquema validación permisos"},{"id":"rutaaim5l2","num":2,"lnum":2,"title":"Workflow, agente y multiagente","href":"rutaaim5l2.html","kind":"lesson","search":"agente workflow multiagente orquestación memoria planificación estado supervisor"},{"id":"rutaaim5l3","num":3,"lnum":3,"title":"Guardrails, permisos y human-in-the-loop","href":"rutaaim5l3.html","kind":"lesson","search":"guardrails permisos human-in-the-loop seguridad agente auditoría idempotencia owasp"},{"id":"rutaaim5q","num":4,"lnum":4,"title":"Cierre del módulo 05","href":"rutaaim5q.html","kind":"quiz","search":"tool calling mcp agente workflow guardrails permisos auditoría human-in-the-loop"}]},{"num":"06","title":"Evaluación, observabilidad y seguridad","lessons":[{"id":"rutaaim6l1","num":1,"lnum":1,"title":"Evals: convertir calidad en pruebas","href":"rutaaim6l1.html","kind":"lesson","search":"evals evaluación golden set métricas jueces offline online regresión ci"},{"id":"rutaaim6l2","num":2,"lnum":2,"title":"Observabilidad, trazas y SLO","href":"rutaaim6l2.html","kind":"lesson","search":"observabilidad trazas spans slo latencia p95 p99 coste tokens feedback"},{"id":"rutaaim6l3","num":3,"lnum":3,"title":"Seguridad, riesgos y gobernanza","href":"rutaaim6l3.html","kind":"lesson","search":"seguridad gobernanza owasp prompt injection fuga datos permisos cadena suministro nist ai act"},{"id":"rutaaim6q","num":4,"lnum":4,"title":"Cierre del módulo 06","href":"rutaaim6q.html","kind":"quiz","search":"evals observabilidad slo seguridad gobernanza prompt injection riesgos"}]},{"num":"07","title":"Producción, portfolio y empleo","lessons":[{"id":"rutaaim7l1","num":1,"lnum":1,"title":"Serving, latencia y coste","href":"rutaaim7l1.html","kind":"lesson","search":"serving latencia ttft tokens por segundo vllm batching cuantización coste capacidad"},{"id":"rutaaim7l2","num":2,"lnum":2,"title":"El portfolio de tres proyectos","href":"rutaaim7l2.html","kind":"lesson","search":"portfolio proyectos rag agente serving readme demo métricas entrevista"},{"id":"rutaaim7l3","num":3,"lnum":3,"title":"Entrevistas, system design y negociación","href":"rutaaim7l3.html","kind":"lesson","search":"entrevista cv portfolio system design negociación oferta 30-60-90 empleo"},{"id":"rutaaim7q","num":4,"lnum":4,"title":"Cierre del módulo 07","href":"rutaaim7q.html","kind":"quiz","search":"serving portfolio entrevista cv system design negociación oferta 30-60-90"}]}]};</script>
+<script src="js/curso.js"></script>
+</body>
+</html>
